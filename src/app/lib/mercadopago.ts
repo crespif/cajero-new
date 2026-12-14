@@ -44,6 +44,13 @@ export async function createOrder(facturas: Factura[]) {
           failure_url: `${SITE_URL}/mp/estado?ref=${comprobante}`,
           auto_return: "approved",
         },
+        payment_method: {
+          not_allowed_types: [
+            "ticket",
+            "credit_card"
+          ],
+          not_allowed_ids: [],
+        },
       },
       items: [{ title: concepto, quantity: 1, unit_price: total }],
     }),
