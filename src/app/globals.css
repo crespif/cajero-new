@@ -410,10 +410,12 @@
 }
 .inv-btn:hover  { transform: translateY(-1px); filter: brightness(1.12); }
 .inv-btn:active { transform: translateY(0.5px); }
-.inv-btn svg    { width: 13px; height: 13px; flex-shrink: 0; }
+.inv-btn svg    { width: 13px; height: 16px; flex-shrink: 0; }
 
 .inv-btn-pay   { background: var(--c-green);  color: #fff; }
 .inv-btn-qr    { background: var(--c-purple); color: #fff; }
+.inv-btn-mp    { background: #fff; border: 1px solid #009ee3; }
+.inv-btn-mp img { height: 20px; width: auto; }
 .inv-btn-cupon { background: var(--c-amber);  color: #fff; }
 .inv-btn-pdf   { background: var(--c-navy);   color: #fff; }
 

@@ -63,7 +63,8 @@ export default function ListInvoice({
   const [strQr, setstrQr] = useState("");
   const [fact, setFact] = useState<Factura | null>(null);
 
-  const handlePayLoad = (invoice: Factura) => async () => {
+  // ruta "pay" = SIRO, "mp" = Mercado Pago
+  const handlePayLoad = (invoice: Factura, ruta = "pay") => async () => {
     setLoading(true);
     const query = await fetch(`/api/factura/pago/${invoice.FacturaID}`);
     const data = await query.json();
@@ -74,7 +75,7 @@ export default function ListInvoice({
       //router.push(`/pay/${invoice.FacturaID}?doc=${cliente.CuentaDoc}`);
       const ids = invoice.facturas?.map((f) => f.FacturaID) || [invoice.FacturaID];
       const fc = encodeURIComponent(ids.join(","));
-      router.push(`/pay/${fc}?doc=${cliente.CuentaDoc}`);
+      router.push(`/${ruta}/${fc}?doc=${cliente.CuentaDoc}`);
     }
   };
 
@@ -209,6 +210,9 @@ export default function ListInvoice({
                         Pagar
                       </button>
                     )}
+                    <button className="inv-btn inv-btn-mp" onClick={handlePayLoad(invoice, "mp")} aria-label="Pagar con Mercado Pago">
+                      <img src="/medios_pagos/mercadopago.png" alt="Mercado Pago" />
+                    </button>
                     <button className="inv-btn inv-btn-qr" onClick={() => handleQr(invoice)}>
                       <QrCodeIcon />
                       QR
